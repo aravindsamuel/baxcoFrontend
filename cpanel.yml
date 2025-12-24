@@ -1,0 +1,13 @@
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/pukkaspa/public_html/ecommerce-ui
+    - rm -rf $DEPLOYPATH
+    - mkdir $DEPLOYPATH
+    - cp -R .env $DEPLOYPATH
+    - cp -R * $DEPLOYPATH
+    - cd $DEPLOYPATH
+    - /opt/cpanel/ea-nodejs16/bin/npm install --save-exact --force
+    - /opt/cpanel/ea-nodejs16/bin/npm run build
+    - rm -rf tmp
+    - mkdir tmp
+    - echo restart >> tmp/restart.txt
